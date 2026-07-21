@@ -1,0 +1,58 @@
+# Build and test output
+**/bin/
+**/obj/
+TestResults/
+artifacts/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+
+# IDE and user state
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.rsuser
+*.sln.docstates
+*.DotSettings.user
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+secrets.*.json
+*.pfx
+*.publishsettings
+*.pubxml
+
+# Database data and backups
+postgres_data/
+*.backup
+*.dump
+*.pgdump
+*.sql
+*.sql.gz
+*.tar
+*.db
+*.sqlite
+*.sqlite3
+
+# Packages and publish output
+packages/
+*.nupkg
+*.snupkg
+publish/
+
+# Logs, temporary files and OS files
+logs/
+*.log
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+.codex-restore-temp/

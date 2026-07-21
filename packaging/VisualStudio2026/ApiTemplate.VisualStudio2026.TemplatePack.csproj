@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IsPackable>true</IsPackable>
+    <PackageType>Template</PackageType>
+    <PackageId>ApiTemplate.VisualStudio2026</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Title>Clean API Template for Visual Studio 2026</Title>
+    <Authors>API Template</Authors>
+    <Description>Template de solução ASP.NET Core em camadas para o Visual Studio 2026, com autenticação JWT, PostgreSQL, Docker e testes de integração.</Description>
+    <PackageTags>dotnet-new;templates;visual-studio-2026;aspnet-core;web-api;clean-architecture</PackageTags>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoWarn>$(NoWarn);NU5110;NU5111;NU5128</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\README.md"
+             Pack="true"
+             PackagePath="\" />
+    <Content Include="..\..\.dockerignore;..\..\.env.example;..\..\.gitattributes;..\..\.gitignore;..\..\ApiTemplate.slnx;..\..\Directory.Build.props;..\..\Directory.Packages.props;..\..\docker-compose.dcproj;..\..\docker-compose.yml;..\..\README.md"
+             Pack="true"
+             PackagePath="content\ApiTemplate\" />
+
+    <Content Include="..\..\.github\**\*"
+             Pack="true"
+             PackagePath="content\ApiTemplate\.github\%(RecursiveDir)" />
+    <Content Include="..\..\.template.config\**\*"
+             Pack="true"
+             PackagePath="content\ApiTemplate\.template.config\%(RecursiveDir)" />
+    <Content Include="..\..\ApiTemplate.Api\**\*"
+             Exclude="..\..\ApiTemplate.Api\bin\**;..\..\ApiTemplate.Api\obj\**"
+             Pack="true"
+             PackagePath="content\ApiTemplate\ApiTemplate.Api\%(RecursiveDir)" />
+    <Content Include="..\..\ApiTemplate.Application\**\*"
+             Exclude="..\..\ApiTemplate.Application\bin\**;..\..\ApiTemplate.Application\obj\**"
+             Pack="true"
+             PackagePath="content\ApiTemplate\ApiTemplate.Application\%(RecursiveDir)" />
+    <Content Include="..\..\ApiTemplate.Domain\**\*"
+             Exclude="..\..\ApiTemplate.Domain\bin\**;..\..\ApiTemplate.Domain\obj\**"
+             Pack="true"
+             PackagePath="content\ApiTemplate\ApiTemplate.Domain\%(RecursiveDir)" />
+    <Content Include="..\..\ApiTemplate.Infrastructure\**\*"
+             Exclude="..\..\ApiTemplate.Infrastructure\bin\**;..\..\ApiTemplate.Infrastructure\obj\**"
+             Pack="true"
+             PackagePath="content\ApiTemplate\ApiTemplate.Infrastructure\%(RecursiveDir)" />
+    <Content Include="..\..\ApiTemplate.Tests.Integration\**\*"
+             Exclude="..\..\ApiTemplate.Tests.Integration\bin\**;..\..\ApiTemplate.Tests.Integration\obj\**;..\..\ApiTemplate.Tests.Integration\TestResults\**"
+             Pack="true"
+             PackagePath="content\ApiTemplate\ApiTemplate.Tests.Integration\%(RecursiveDir)" />
+    <Content Include="..\..\scripts\**\*"
+             Pack="true"
+             PackagePath="content\ApiTemplate\scripts\%(RecursiveDir)" />
+    <Content Include="template-content\**\*"
+             Pack="true"
+             PackagePath="content\ApiTemplate\packaging\VisualStudio2026\template-content\%(RecursiveDir)" />
+  </ItemGroup>
+</Project>

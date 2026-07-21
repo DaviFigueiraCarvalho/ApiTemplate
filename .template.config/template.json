@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "API Template",
+  "classifications": [
+    "Web",
+    "Web API",
+    "Clean Architecture",
+    "ASP.NET Core",
+    "Cloud"
+  ],
+  "description": "Solução ASP.NET Core pronta para novas APIs, com arquitetura em camadas, autenticação JWT, PostgreSQL, Docker e testes de integração.",
+  "groupIdentity": "ApiTemplate.CleanApi",
+  "identity": "ApiTemplate.CleanApi",
+  "name": "Clean ASP.NET Core API",
+  "precedence": "1000",
+  "shortName": "clean-api",
+  "sourceName": "ApiTemplate",
+  "defaultName": "MyCompany.MyApi",
+  "preferNameDirectory": true,
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "primaryOutputs": [
+    {
+      "path": "ApiTemplate.slnx"
+    }
+  ],
+  "symbols": {
+    "skipRestore": {
+      "type": "parameter",
+      "datatype": "bool",
+      "defaultValue": "false",
+      "description": "Skip the automatic NuGet restore."
+    }
+  },
+  "sources": [
+    {
+      "modifiers": [
+        {
+          "exclude": [
+            ".git/**",
+            ".vs/**",
+            ".agents/**",
+            ".codex-restore-temp/**",
+            "artifacts/**",
+            "packaging/**",
+            "README.md",
+            "scripts/Build-VisualStudio2026Template.ps1",
+            "scripts/Install-VisualStudio2026Template.ps1",
+            "scripts/New-Api.ps1",
+            "scripts/Uninstall-VisualStudio2026Template.ps1",
+            "**/bin/**",
+            "**/obj/**",
+            "**/TestResults/**",
+            ".env",
+            ".env.local",
+            "*.sql",
+            "*.sql.gz",
+            "*.dump",
+            "*.backup"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "packaging/VisualStudio2026/template-content",
+      "target": "./"
+    }
+  ],
+  "postActions": [
+    {
+      "actionId": "210D431B-A78B-4D2F-B762-4ED3E3EA9025",
+      "description": "Restore NuGet packages",
+      "condition": "(!skipRestore)",
+      "continueOnError": true,
+      "manualInstructions": [
+        {
+          "text": "Run 'dotnet restore'"
+        }
+      ]
+    }
+  ]
+}

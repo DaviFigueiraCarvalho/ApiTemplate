@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="ApiTemplate.Api/ApiTemplate.Api.csproj" />
+  <Project Path="ApiTemplate.Application/ApiTemplate.Application.csproj" />
+  <Project Path="ApiTemplate.Domain/ApiTemplate.Domain.csproj" />
+  <Project Path="ApiTemplate.Infrastructure/ApiTemplate.Infrastructure.csproj" />
+  <Project Path="ApiTemplate.Tests.Integration/ApiTemplate.Tests.Integration.csproj" />
+</Solution>
