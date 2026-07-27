@@ -1,6 +1,8 @@
 using ApiTemplate.Application.Abstractions.Identity;
+using ApiTemplate.Application.Abstractions.Wallet;
 using ApiTemplate.Application.Options;
 using ApiTemplate.Application.Services;
+using ApiTemplate.Application.Services.Wallet;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -20,6 +22,7 @@ public static class DependencyInjection
             .ValidateOnStart();
 
         services.AddSingleton<ITokenService, TokenService>();
+        services.AddScoped<IWalletService, WalletService>();
         return services;
     }
 }

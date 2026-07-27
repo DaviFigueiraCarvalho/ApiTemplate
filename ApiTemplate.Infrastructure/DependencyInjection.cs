@@ -1,6 +1,8 @@
 using ApiTemplate.Application.Abstractions.Identity;
+using ApiTemplate.Application.Abstractions.Wallet;
 using ApiTemplate.Infrastructure.Identity;
 using ApiTemplate.Infrastructure.Persistence;
+using ApiTemplate.Infrastructure.Repositories.Wallet;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -18,6 +20,7 @@ public static class DependencyInjection
 
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
+        services.AddScoped<IWalletRepository, WalletRepository>();
         return services;
     }
 }
